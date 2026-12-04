@@ -35,40 +35,7 @@ redirect_from:
 
 # News {#news}
 
-<div class="news-list" markdown="1">
-
-- *2026.11*: &nbsp;🎉 A *Main Conference* paper accepted by [*the 20th Conference of the European Chapter of the Association for Computational Linguistics (EACL 2027)*](https://2027.eacl.org/).
-- *2026.09*: &nbsp;🎉 A paper accepted by [*the GenAI for Health Workshop at the 40th Conference on Neural Information Processing Systems (NeurIPS 2026 GenAI4Health)*](https://genai4health.github.io/2026-NeurIPS/).
-- *2026.09*: &nbsp;🎉 A paper accepted by [*IEEE Journal of Biomedical and Health Informatics (J-BHI)*](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6287935).
-- *2026.08*: &nbsp;🎉 A *Main Conference* paper accepted by [*Empirical Methods in Natural Language Processing (EMNLP 2026)*](https://2026.emnlp.org/).
-- *2026.08*: &nbsp;⛳ Successfully defended the Ph.D. Dissertation Proposal at Drexel University.
-- *2026.06*: &nbsp;✈️ Attended *IEEE ICHI 2026* in Minneapolis, MN and delivered a presentation.
-- *2026.05*: &nbsp;🎉 A paper accepted by [*AMIA 2026 Annual Symposium*](https://amia.org/education-events/amia-2026-annual-symposium).
-- *2026.05*: &nbsp;🎉 A paper accepted by [*Journal of Healthcare Informatics Research*](https://link.springer.com/journal/41666).
-- *2026.01*: &nbsp;🎉 A paper accepted by [*the 14th IEEE International Conference on Health Informatics*](https://zhang-informatics.github.io/ICHI2026) (IEEE ICHI’26).
-- *2025.12*: &nbsp;🎉 A paper accepted by [*Pattern Recognition*](https://www.journals.elsevier.com/pattern-recognition).
-- *2025.11*: &nbsp;✈️ Attended [*the AMIA Annual Symposium 2025*](https://amia.org/education-events/amia-2025-annual-symposium) in Atlanta, GA.
-- *2025.10*: &nbsp;🚶 Attended *ACM BCB 2025* in Philadelphia, PA and delivered a presentation.
-- *2025.08*: &nbsp;🎉🎉 Two papers accepted by [*the 16th ACM Conference on Bioinformatics, Computational Biology, and Health Informatics*](https://acm-bcb.org/2025/index.php) (ACM BCB'25).
-- *2025.07*: &nbsp;🎉 A paper accepted by [*IEEE Transactions on Information Forensics & Security*](https://signalprocessingsociety.org/publications-resources/ieee-transactions-information-forensics-and-security).
-- *2025.06*: &nbsp;👨🏻‍💻 Attended IEEE ICHI’25 & AIME’25 (both in Italy 🇮🇹) and presented remotely 🥹.
-- *2025.04*: &nbsp;🎉 A paper accepted by [*the 23rd International Conference on Artificial Intelligence in Medicine*](https://aime25.aimedicine.info/) (AIME’25).
-- *2025.01*: &nbsp;🎉🎉 Two papers accepted by [*the 13th IEEE International Conference on Health Informatics*](https://events.dimes.unical.it/ichi2025/) (IEEE ICHI’25).
-
-</div>
-
-<details class="news-archive">
-<summary>Earlier news</summary>
-<div class="news-archive__content" markdown="1">
-
-- *2024.12*: &nbsp;⛳ Successfully passed the Ph.D. candidacy examination at Drexel University.
-- *2024.07*: &nbsp;✈️ Attended AIME'24 in Salt Lake City, UT 🩼 and delivered a presentation.
-- *2024.06*: &nbsp;✈️ Attended IEEE ICHI’24 in Orlando, FL and delivered a presentation.
-- *2024.04*: &nbsp;🎉 A paper accepted by [*the 22nd International Conference on Artificial Intelligence in Medicine*](https://aime24.aimedicine.info/) (AIME’24).
-- *2024.03*: &nbsp;🎉 A paper accepted by [*the 12th IEEE International Conference on Health Informatics*](https://ieeeichi2024.github.io/) (IEEE ICHI’24).
-
-</div>
-</details>
+{% include news.html %}
 
 {% include publications.html %}
 
