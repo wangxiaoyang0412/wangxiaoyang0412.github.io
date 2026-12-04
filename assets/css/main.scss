@@ -898,6 +898,10 @@ h1:before, .anchor:before {
 
     > ul > li {
         position: relative;
+        display: grid;
+        grid-template-columns: 4.4rem minmax(0, 1fr);
+        column-gap: 0.55rem;
+        align-items: baseline;
         margin: 0;
         padding: 0.46rem 0.35rem 0.46rem 1rem;
         border-bottom: 1px solid rgba(73, 78, 82, 0.08);
@@ -917,6 +921,31 @@ h1:before, .anchor:before {
 
         &:last-child {
             border-bottom: 0;
+        }
+    }
+
+    .news-date {
+        color: #7b8996;
+        font-size: 0.84em;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    /* Venue tags: *[Venue](url)* in _data/news.yml, styled like .research-venue. */
+    .news-text em {
+        color: #8b4d58;
+        font-family: $serif;
+        font-size: 0.94em;
+        white-space: nowrap;
+
+        a {
+            color: inherit;
+            text-decoration-color: rgba(139, 77, 88, 0.35);
+            text-underline-offset: 0.15em;
+
+            &:hover {
+                text-decoration-color: currentColor;
+            }
         }
     }
 
@@ -1631,6 +1660,19 @@ html[data-theme="dark"] {
     .news-archive a,
     .news-archive summary {
         color: #8fb8d9;
+    }
+
+    .news-date {
+        color: #8a97a5;
+    }
+
+    .news-text em,
+    .news-text em a {
+        color: #cf9aa4;
+    }
+
+    .news-text em a {
+        text-decoration-color: rgba(207, 154, 164, 0.4);
     }
 
     /* --- Publications --- */

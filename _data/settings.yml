@@ -9,4 +9,4 @@ background_view: compact
 
 # News section: how many of the newest items in _data/news.yml are always shown.
 # Older items are folded into "Earlier news".
-news_visible: 10
+news_visible: 6
