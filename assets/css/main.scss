@@ -40,58 +40,6 @@
 @import "vendor/magnific-popup/magnific-popup";
 @import "print";
 
-.paper-box {
-    display: flex;
-    justify-content: left;
-    align-items: center;
-    flex-direction: row;
-    flex-wrap: wrap;
-    border-bottom: 1px #efefef solid;
-    padding: 2em 0 2em 0;
-    
-
-    .paper-box-image{
-        justify-content: center;
-        display: flex;
-        width: 100%;
-        order: 2;
-        img {
-            width: 100%;
-            height: auto;
-            max-width: 400px;
-            box-shadow: 3px 3px 6px #888;
-            object-fit: cover;
-        }
-    }
-    
-    .paper-box-text{
-        max-width: 100%;
-        order: 1;
-    }
-    
-    @include breakpoint($medium) {
-        .paper-box-image{
-            justify-content: left;
-            flex: 0 1 400px;
-            min-width: 200px;
-            max-width: 40%;
-            order: 1;
-        }
-
-        .paper-box-text{
-            justify-content: left;
-            flex: 1 1 0;
-            min-width: 0;
-            padding-left: 1.4em;
-            max-width: none;
-            order: 2;
-        }
-
-    }
-
-
-}
-
 $scroll_offset : 2em;
 h1:before, .anchor:before { 
     content: ''; 
@@ -100,17 +48,6 @@ h1:before, .anchor:before {
     width: 0; 
     height: $scroll_offset; 
     margin-top: -$scroll_offset;
-}
-
-.badge {
-    padding-left: 1rem;
-    padding-right: 1rem;
-    position: absolute;
-    margin-top: .5em;
-    margin-left: -.5em;
-    color: white;
-    background-color: #00369f;
-    font-size: .8em;
 }
 
 .social-x-icon {
@@ -643,99 +580,148 @@ h1:before, .anchor:before {
     }
 }
 
-.publication-title {
-    margin: 0 0 0.45rem;
-    color: #20272d;
-    font-size: 1.06rem;
-    font-weight: 700;
-    line-height: 1.42;
-}
-
-.publication-actions {
-    display: flex;
-    flex-wrap: wrap;
+/* ---- Publications: Highlights rows (venue · figure · summary) ---- */
+.highlight-item {
+    display: grid;
+    grid-template-areas: "venue figure body";
+    grid-template-columns: 7rem minmax(9rem, 13rem) minmax(0, 1fr);
+    gap: 0.9rem 1.25rem;
     align-items: center;
-    gap: 0.42rem;
-    margin: 0.65rem 0 0.75rem;
-}
+    padding: 1.05rem 0;
+    border-bottom: 1px solid rgba(73, 78, 82, 0.14);
 
-.publication-action {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.34rem;
-    min-height: 1.75rem;
-    padding: 0.28rem 0.55rem;
-    border: 1px solid rgba(49, 91, 125, 0.28);
-    border-radius: 0.28rem;
-    background: #fff;
-    color: #315b7d;
-    font-size: 0.72rem;
-    font-weight: 700;
-    line-height: 1;
-    text-decoration: none !important;
-    transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
-
-    i {
-        width: 0.9rem;
-        font-size: 0.82rem;
-        text-align: center;
+    &:last-child {
+        border-bottom: 0;
     }
 
-    &:visited {
-        color: #315b7d;
-    }
+    &__venue {
+        grid-area: venue;
+        align-self: start;
+        padding-top: 0.12rem;
+        color: #8b4d58;
+        font-family: $serif;
+        font-size: 0.95rem;
+        font-style: italic;
+        line-height: 1.3;
 
-    &:hover {
-        border-color: rgba(49, 91, 125, 0.55);
-        box-shadow: 0 0.16rem 0.38rem rgba(29, 51, 68, 0.1);
-        transform: translateY(-1px);
-    }
-
-    &:focus-visible {
-        outline: 2px solid #315b7d;
-        outline-offset: 2px;
-    }
-
-    &--github {
-        border-color: #24292f;
-        background: #24292f;
-        color: #fff;
-
-        &:visited,
-        &:hover {
-            color: #fff;
-        }
-
-        &:hover {
-            border-color: #101418;
-            background: #101418;
+        span {
+            display: block;
+            margin-top: 0.2rem;
+            color: #7b8996;
+            font-size: 0.8rem;
         }
     }
 
-    &--download {
-        border-color: #4c7392;
-        background: #4c7392;
-        color: #fff;
+    &__figure {
+        grid-area: figure;
+        display: block;
+        line-height: 0;
 
-        &:visited,
-        &:hover {
-            color: #fff;
-        }
-
-        &:hover {
-            border-color: #315b7d;
-            background: #315b7d;
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 8.5rem;
+            padding: 4px;
+            box-sizing: border-box;
+            border: 1px solid rgba(73, 78, 82, 0.16);
+            border-radius: 3px;
+            background: #fff;
+            object-fit: contain;
         }
     }
-}
 
-.publication-citations {
-    color: #687680;
-    font-size: 0.7rem;
-    text-decoration: none;
+    &__body {
+        grid-area: body;
+        min-width: 0;
+    }
 
-    &:hover {
-        color: #315b7d;
+    &__title {
+        color: #20272d;
+        font-size: 1rem;
+        font-weight: 650;
+        line-height: 1.4;
+
+        a {
+            color: inherit;
+            text-decoration: none;
+
+            &:hover {
+                color: #315b7d;
+                text-decoration: underline;
+            }
+        }
+    }
+
+    &__authors {
+        margin-top: 0.25rem;
+        color: #687680;
+        font-size: 0.84rem;
+        line-height: 1.5;
+
+        strong {
+            color: #20272d;
+            font-weight: 650;
+        }
+
+        a {
+            color: inherit;
+            text-decoration-color: rgba(104, 118, 128, 0.35);
+        }
+    }
+
+    &__tldr {
+        margin-top: 0.3rem;
+        color: #3f474d;
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    &__links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        margin-top: 0.4rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+
+        > * + *:before {
+            display: inline-block;
+            margin: 0 0.5em;
+            color: #a3afb9;
+            content: "\00b7";
+        }
+
+        a,
+        button {
+            padding: 0;
+            border: 0;
+            background: none;
+            color: #315b7d;
+            font: inherit;
+            text-decoration: none;
+            cursor: pointer;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+
+        .is-copied {
+            color: #2e7d4f;
+        }
+    }
+
+    @media (max-width: 680px) {
+        grid-template-areas:
+            "venue body"
+            "figure figure";
+        grid-template-columns: 5.5rem minmax(0, 1fr);
+        align-items: start;
+
+        &__figure img {
+            max-height: 12rem;
+        }
     }
 }
 
@@ -888,8 +874,7 @@ h1:before, .anchor:before {
     }
 }
 
-.news-list,
-.news-archive__content {
+.news-list {
     > ul {
         margin: 0.35rem 0 0;
         padding-left: 0;
@@ -931,6 +916,12 @@ h1:before, .anchor:before {
         white-space: nowrap;
     }
 
+    /* Flags fall back past the text fonts: Apple devices use their own emoji,
+       others (Windows has no flag glyphs) use the Noto Color Emoji subset. */
+    .news-text {
+        font-family: $global-font-family, "Apple Color Emoji", "Noto Color Emoji";
+    }
+
     /* Venue tags: *[Venue](url)* in _data/news.yml, styled like .research-venue. */
     .news-text em {
         color: #8b4d58;
@@ -959,69 +950,55 @@ h1:before, .anchor:before {
             }
         }
     }
-}
 
-.news-archive {
-    margin: 0.4rem 0 1.5rem;
-
-    summary {
-        display: inline-flex;
-        min-height: 1.75rem;
-        align-items: center;
-        gap: 0.32rem;
-        padding: 0.2rem 0.25rem;
-        color: #526f89;
-        font-size: 0.95rem;
-        font-weight: 600;
-        cursor: pointer;
-        list-style: none;
-
-        &::-webkit-details-marker {
-            display: none;
-        }
-
-        &:before {
-            display: inline-grid;
-            width: 1rem;
-            height: 1rem;
-            place-items: center;
-            border: 1px solid rgba(82, 111, 137, 0.35);
-            border-radius: 50%;
-            content: "+";
-            font-size: 0.75rem;
-            line-height: 1;
-        }
-
-        span {
-            color: #7b8996;
-            font-size: 0.84rem;
-            font-weight: 400;
-        }
-
-        &:hover {
-            color: #315b7d;
-        }
-
-        &:focus-visible {
-            outline: 2px solid #315b7d;
-            outline-offset: 3px;
-        }
+    /* Without JS every item shows; with JS the older ones wait behind .news-toggle. */
+    .js &:not(.is-expanded) .news-item--more {
+        display: none;
     }
 
-    &[open] summary:before {
-        content: "−";
+    .js &:not(.is-expanded) > ul > li:has(+ .news-item--more) {
+        border-bottom: 0;
     }
 
-    &[open] &__content {
+    &.is-expanded .news-item--more {
         animation: news-reveal 180ms ease-out;
     }
+}
 
-    &__content {
-        margin-top: 0.55rem;
+.news-toggle {
+    display: none;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0.4rem 0 1.5rem;
+    padding: 0.2rem 0.25rem;
+    border: 0;
+    background: none;
+    color: #526f89;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
 
-        ul {
-            margin-top: 0;
-        }
+    &:after {
+        content: "\2193";
+        transition: transform 180ms ease;
+    }
+
+    &[aria-expanded="true"]:after {
+        transform: rotate(180deg);
+    }
+
+    &:hover {
+        color: #315b7d;
+    }
+
+    &:focus-visible {
+        outline: 2px solid #315b7d;
+        outline-offset: 3px;
+    }
+
+    .js & {
+        display: inline-flex;
     }
 }
 
@@ -1057,13 +1034,12 @@ h1:before, .anchor:before {
     }
 
     .news-list > ul > li,
-    .news-archive__content > ul > li,
     .news-list > ul > li:before,
-    .news-archive__content > ul > li:before {
+    .news-toggle:after {
         transition: none;
     }
 
-    .news-archive[open] .news-archive__content {
+    .news-list.is-expanded .news-item--more {
         animation: none;
     }
 }
@@ -1271,11 +1247,6 @@ body {
     }
 }
 
-/* Slightly stronger separators on the tinted canvas */
-.paper-box {
-    border-bottom-color: rgba(73, 78, 82, 0.14);
-}
-
 /* ---- Native smooth scrolling (replaces jQuery smooth-scroll plugin) ---- */
 html {
     scroll-behavior: smooth;
@@ -1448,16 +1419,6 @@ html {
 }
 
 /* ---- BibTeX copy buttons ---- */
-button.publication-action {
-    font-family: inherit;
-    cursor: pointer;
-}
-
-.publication-action.is-copied {
-    border-color: #2e7d4f;
-    color: #2e7d4f;
-}
-
 .publication-bibtex-copy {
     margin-left: 0.45rem;
     padding: 0.06rem 0.5rem;
@@ -1657,8 +1618,7 @@ html[data-theme="dark"] {
 
     /* --- News --- */
     .news-list a,
-    .news-archive a,
-    .news-archive summary {
+    .news-toggle {
         color: #8fb8d9;
     }
 
@@ -1692,73 +1652,50 @@ html[data-theme="dark"] {
         }
     }
 
-    .paper-box {
+    .highlight-item {
         border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
 
-        .paper-box-image img {
-            box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.55);
+    .highlight-item__venue {
+        color: #cf9aa4;
+
+        span {
+            color: #8a97a5;
         }
     }
 
-    .badge {
-        background-color: #2e5db3;
+    .highlight-item__figure img {
+        border-color: rgba(255, 255, 255, 0.14);
     }
 
-    .publication-title {
+    .highlight-item__title {
         color: #e8edf2;
-    }
 
-    .paper-box-text a {
-        color: #8fb8d9;
-    }
-
-    .publication-action {
-        border-color: rgba(122, 167, 201, 0.32);
-        background: #1c2634;
-        color: #a5c6e0;
-
-        &:visited {
+        a:hover {
             color: #a5c6e0;
         }
-
-        &:hover {
-            border-color: rgba(165, 198, 224, 0.6);
-            box-shadow: 0 0.16rem 0.38rem rgba(0, 0, 0, 0.4);
-        }
-
-        &--github {
-            border-color: #000;
-            background: #0d1117;
-            color: #dfe7ee;
-
-            &:visited,
-            &:hover {
-                color: #fff;
-            }
-        }
-
-        &--download {
-            border-color: #3f6486;
-            background: #3f6486;
-            color: #eaf1f7;
-
-            &:visited,
-            &:hover {
-                color: #fff;
-            }
-        }
-
-        &.is-copied {
-            border-color: #7ac89a;
-            color: #7ac89a;
-        }
     }
 
-    .publication-citations {
+    .highlight-item__authors {
         color: #8a97a5;
 
-        &:hover {
-            color: #a5c6e0;
+        strong {
+            color: #e2e9ef;
+        }
+    }
+
+    .highlight-item__tldr {
+        color: #b3bec9;
+    }
+
+    .highlight-item__links {
+        a,
+        button {
+            color: #8fb8d9;
+        }
+
+        .is-copied {
+            color: #7ac89a;
         }
     }
 

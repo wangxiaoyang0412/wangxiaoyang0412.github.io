@@ -8,49 +8,24 @@
 </div>
 
 <div class="publication-panel" id="publication-highlights">
-{% for pub in site.data.publications %}{% if pub.highlight %}
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">{{ pub.badge | default: pub.venue }}</div><img src='{{ pub.image }}' alt="{{ pub.image_alt }}" width="{{ pub.image_width }}" height="{{ pub.image_height }}" loading="lazy" decoding="async"></div></div>
-<div class='paper-box-text'>
-
-<p class="publication-title">{{ pub.title }}</p>
-
-<p>{{ pub.authors_linked | default: pub.authors }}</p>
-
-<div class="publication-actions">
-  {% if pub.paper_url %}
-  <a class="publication-action publication-action--paper" href="{{ pub.paper_url }}" aria-label="Read the {{ pub.short_name | default: pub.title }} paper">
-    <i class="fas fa-file-alt" aria-hidden="true"></i><span>Paper</span>
-  </a>
-  {% endif %}
-  {% if pub.github_url %}
-  <a class="publication-action publication-action--github" href="{{ pub.github_url }}" aria-label="View the {{ pub.short_name | default: pub.title }} code repository">
-    <i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span>
-  </a>
-  {% endif %}
-  {% if pub.code_url %}
-  <a class="publication-action publication-action--download" href="{{ pub.code_url }}" aria-label="Download the {{ pub.short_name | default: pub.title }} source code">
-    <i class="fas fa-download" aria-hidden="true"></i><span>Code</span>
-  </a>
-  {% endif %}
-  {% if pub.bibtex %}
-  <button class="publication-action publication-action--bibtex" type="button" data-bibtex-target="bibtex-{{ pub.id }}" aria-label="Copy the {{ pub.short_name | default: pub.title }} BibTeX entry">
-    <i class="fas fa-quote-right" aria-hidden="true"></i><span>BibTeX</span>
-  </button>
-  {% endif %}
-  {% if pub.citations_key %}
-  <a class="publication-citations" href="{{ site.author.googlescholar }}"><strong><span class="show_paper_citations" data-paper-title="{{ pub.citations_key }}" hidden></span></strong></a>
-  {% endif %}
-</div>
-
-<ul>
-  {% for point in pub.summary %}
-  <li>{{ point | markdownify | replace: '<p>', '' | replace: '</p>', '' }}</li>
-  {% endfor %}
-</ul>
-
-</div>
-</div>
-{% endif %}{% endfor %}
+  {% for pub in site.data.publications %}{% if pub.highlight %}
+  {% assign pub_name = pub.short_name | default: pub.title %}
+  <article class="highlight-item">
+    <div class="highlight-item__venue">{{ pub.venue }}{% if pub.venue_note %}<span>{{ pub.venue_note }}</span>{% endif %}</div>
+    <a class="highlight-item__figure" href="{{ pub.image }}" aria-label="View the {{ pub_name }} figure"><img src="{{ pub.image }}" alt="{{ pub.image_alt }}" width="{{ pub.image_width }}" height="{{ pub.image_height }}" loading="lazy" decoding="async"></a>
+    <div class="highlight-item__body">
+      <div class="highlight-item__title">{% if pub.paper_url %}<a href="{{ pub.paper_url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</div>
+      <div class="highlight-item__authors">{{ pub.authors_short | default: pub.authors_linked | default: pub.authors }}</div>
+      <div class="highlight-item__tldr">{{ pub.tldr }}</div>
+      <div class="highlight-item__links">
+        {%- if pub.paper_url %}<a href="{{ pub.paper_url }}" aria-label="Read the {{ pub_name }} paper">Paper</a>{% endif %}
+        {%- if pub.github_url %}<a href="{{ pub.github_url }}" aria-label="View the {{ pub_name }} code repository">GitHub</a>{% endif %}
+        {%- if pub.code_url %}<a href="{{ pub.code_url }}" aria-label="Download the {{ pub_name }} source code">Code</a>{% endif %}
+        {%- if pub.bibtex %}<button type="button" data-bibtex-target="bibtex-{{ pub.id }}" aria-label="Copy the {{ pub_name }} BibTeX entry"><span>BibTeX</span></button>{% endif %}
+      </div>
+    </div>
+  </article>
+  {% endif %}{% endfor %}
 </div>
 
 <div class="publication-panel publication-full-list" id="publication-full-list" hidden>

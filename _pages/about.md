@@ -19,7 +19,7 @@ redirect_from:
 
   <div class="research-direction">
     <h2>Fairness &amp; Explainability</h2>
-    <p>I develop learning and optimization methods that make clinical prediction more equitable across demographic groups while preserving predictive performance. This work includes <a href="https://arxiv.org/abs/2501.13219">multi-attribute fairness</a> <span class="research-venue">IEEE ICHI 2025</span>, <a href="https://link.springer.com/chapter/10.1007/978-3-031-95838-0_47">reconciling fairness and accuracy gradients</a> <span class="research-venue">AIME 2025</span>, <a href="https://doi.org/10.1109/ACCESS.2024.3519465">fairness-aware transfer learning</a> <span class="research-venue">IEEE Access</span>, and explainable prediction for <a href="https://arxiv.org/abs/2404.13139">sepsis mortality</a> and <a href="https://arxiv.org/abs/2404.03833">treatment completion</a>.</p>
+    <p>I develop learning and optimization methods that make clinical prediction more equitable across demographic groups while preserving predictive performance. This work includes <a href="https://arxiv.org/abs/2501.13219">multi-attribute fairness</a> <span class="research-venue">IEEE ICHI 2025</span>, <a href="https://link.springer.com/chapter/10.1007/978-3-031-95838-0_47">reconciling fairness and accuracy gradients</a> <span class="research-venue">AIME 2025</span>, <a href="https://doi.org/10.1109/JBHI.2026.3733584">FairMoE-Health</a> <span class="research-venue">IEEE J-BHI</span>, and explainable prediction for <a href="https://arxiv.org/abs/2404.13139">sepsis mortality</a> and <a href="https://arxiv.org/abs/2404.03833">treatment completion</a>.</p>
   </div>
 
   <div class="research-direction">

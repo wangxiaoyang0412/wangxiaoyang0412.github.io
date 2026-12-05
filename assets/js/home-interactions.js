@@ -30,6 +30,29 @@
 (function () {
   "use strict";
 
+  var toggle = document.querySelector(".news-toggle");
+  var list = toggle && toggle.closest(".news-list");
+
+  if (!list) {
+    return;
+  }
+
+  toggle.addEventListener("click", function () {
+    var expanded = !list.classList.contains("is-expanded");
+
+    list.classList.toggle("is-expanded", expanded);
+    toggle.setAttribute("aria-expanded", String(expanded));
+    toggle.textContent = expanded ? "Show less" : "Show all news";
+
+    if (!expanded) {
+      toggle.scrollIntoView({ block: "nearest" });
+    }
+  });
+})();
+
+(function () {
+  "use strict";
+
   var buttons = document.querySelectorAll("[data-bibtex-target]");
 
   if (!buttons.length || !navigator.clipboard) {

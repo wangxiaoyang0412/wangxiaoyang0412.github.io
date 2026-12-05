@@ -22,4 +22,13 @@
 <!-- For all browsers -->
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 
+<!-- Flag emoji used in News, served as a Noto Color Emoji subset (Windows has no flag glyphs) -->
+{%- capture news_text %}{% for item in site.data.news %}{{ item.text }}{% endfor %}{% endcapture %}
+{%- assign news_chars = news_text | split: "" | uniq %}
+{%- capture news_flags %}{% for c in news_chars %}{% if c >= "🇦" and c <= "🇿" %}{{ c }}{% endif %}{% endfor %}{% endcapture %}
+{%- if news_flags != "" %}
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&text={{ news_flags | url_encode }}&display=swap">
+{%- endif %}
+
 <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">

@@ -1,21 +1,11 @@
 {% assign news_visible = site.data.settings.news_visible | default: 10 %}
-{% assign news_earlier = site.data.news.size | minus: news_visible %}
 <div class="news-list">
-  <ul>
-    {% for item in site.data.news limit: news_visible %}
-    <li><span class="news-date">{{ item.date }}</span><span class="news-text">{{ item.text | markdownify | replace: '<p>', '' | replace: '</p>', '' | strip }}</span></li>
+  <ul id="news-items">
+    {% for item in site.data.news %}
+    <li{% if forloop.index > news_visible %} class="news-item--more"{% endif %}><span class="news-date">{{ item.date }}</span><span class="news-text">{{ item.text | markdownify | replace: '<p>', '' | replace: '</p>', '' | strip }}</span></li>
     {% endfor %}
   </ul>
+  {% if site.data.news.size > news_visible %}
+  <button class="news-toggle" type="button" aria-controls="news-items" aria-expanded="false">Show all news</button>
+  {% endif %}
 </div>
-{% if news_earlier > 0 %}
-<details class="news-archive">
-<summary>Earlier news <span>({{ news_earlier }})</span></summary>
-<div class="news-archive__content">
-  <ul>
-    {% for item in site.data.news offset: news_visible %}
-    <li><span class="news-date">{{ item.date }}</span><span class="news-text">{{ item.text | markdownify | replace: '<p>', '' | replace: '</p>', '' | strip }}</span></li>
-    {% endfor %}
-  </ul>
-</div>
-</details>
-{% endif %}

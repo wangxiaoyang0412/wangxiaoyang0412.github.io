@@ -6,23 +6,24 @@
 #   id             unique slug (used for the BibTeX copy button)
 #   title          paper title (plain text)
 #   short_name     short name used in aria-labels
-#   venue          short venue label shown in the Full list
-#   badge          badge text on the Highlights card (defaults to venue)
+#   venue          short venue label (Full list tag; Highlights venue column)
+#   venue_note     optional second line in the Highlights venue column (e.g., "Main")
 #   note           optional note shown in the Full list (e.g., "Top 6% Oral")
 #   authors        Full-list author line (HTML; <strong> your name)
-#   authors_linked Highlights author line with links (HTML; defaults to authors)
-#   image / image_alt / image_width / image_height   Highlights card figure
-#   paper_url / github_url / code_url                action buttons
-#   citations_key  data-paper-title string for the Google Scholar citation counter
-#   summary        list of markdown bullets for the Highlights card
+#   authors_linked author line with links (HTML; defaults to authors)
+#   authors_short  Highlights author line, first authors + "et al." (defaults to authors_linked)
+#   image / image_alt / image_width / image_height   Highlights figure
+#   paper_url / github_url / code_url                Highlights links
+#   citations_key  Google Scholar title match for citation counts (not rendered for now)
+#   tldr           one-sentence summary for the Highlights row
 #   bibtex         BibTeX entry offered via the copy button
-#   highlight      true = show as a Highlights card
+#   highlight      true = show in Highlights
 
 - id: disparity-laundering
   title: "Disparity Laundering: Consensus Without Fairness in Clinical Multi-Agent Systems"
   short_name: "Disparity Laundering"
   venue: "EACL 2027"
-  badge: "EACL 2027"
+  venue_note: "Main"
   authors: '<strong>Xiaoyang Wang</strong>, Tianrui Wang, Christopher C. Yang.'
   authors_linked: '<strong>Xiaoyang Wang</strong>, Tianrui Wang, <a href="https://cci.drexel.edu/faculty/cyang/">Christopher C. Yang</a>.'
   image: "images/disparity-laundering.webp"
@@ -33,9 +34,7 @@
   github_url: "https://github.com/wangxiaoyang0412/disparity-laundering"
   citations_key: "Disparity Laundering: Consensus Without Fairness in Clinical Multi-Agent Systems"
   highlight: true
-  summary:
-    - "This work identifies **disparity laundering**: changing only the race label on 120 real MIMIC-IV-ED emergency cases, all 20 teams built from five open-weight model families and four aggregation topologies commit Black patients to more acute triage, while every check that reads one version of the patient at a time (accuracy, consensus, and the agents' own rationales) finds nothing wrong."
-    - "It proposes the **Diverse-Perspective Ensemble (DPE)**, which gives each agent a different demographic version of the same patient so the team itself performs the comparison no single agent can, cutting the disparity by up to 94% with no retraining and no architectural change."
+  tldr: "Clinical LLM teams turn racial bias into consensus that single-version audits miss; a Diverse-Perspective Ensemble cuts it by up to 94%."
   bibtex: |-
     @inproceedings{wang2027disparity,
       title     = {Disparity Laundering: Consensus Without Fairness in Clinical Multi-Agent Systems},
@@ -49,7 +48,7 @@
   title: "Unanimously Wrong: Certified Abstention from How Medical LLM Consensus Forms"
   short_name: "Unanimously Wrong"
   venue: "NeurIPS 2026 GenAI4Health"
-  badge: "NeurIPS 2026 GenAI4Health"
+  venue_note: "Workshop"
   authors: '<strong>Xiaoyang Wang</strong>, Tianrui Wang, Christopher C. Yang.'
   authors_linked: '<strong>Xiaoyang Wang</strong>, Tianrui Wang, <a href="https://cci.drexel.edu/faculty/cyang/">Christopher C. Yang</a>.'
   image: "images/probeguard.webp"
@@ -60,9 +59,7 @@
   github_url: "https://github.com/wangxiaoyang0412/probeguard"
   citations_key: "Unanimously Wrong: Certified Abstention from How Medical LLM Consensus Forms"
   highlight: true
-  summary:
-    - "This work shows that agreement is a blind spot for multi-round medical QA systems: on MedQA, 13.4% of the questions that reach first-round unanimity are answered wrongly, and on those questions every agreement-based confidence signal is constant."
-    - "It proposes **ProbeGuard**, which decides whether to answer from **how the consensus formed**: trajectory features from the execution log, **rationale semantic entropy** and a **counter-evidence probe** for unanimous votes, and a stratified **Learn-then-Test calibration** that certifies the selective risk of the answered questions."
+  tldr: "Decides when a unanimous medical LLM panel should abstain from how its consensus formed, with certified selective risk."
   bibtex: |-
     @inproceedings{wang2026unanimously,
       title     = {Unanimously Wrong: Certified Abstention from How Medical {LLM} Consensus Forms},
@@ -75,7 +72,7 @@
   title: "The Consistency Illusion: How Multi-Agent Debate Hides Reasoning Misalignment"
   short_name: "Consistency Illusion"
   venue: "EMNLP 2026"
-  badge: "EMNLP 2026"
+  venue_note: "Main"
   authors: '<strong>Xiaoyang Wang</strong>, Christopher C. Yang.'
   authors_linked: '<strong>Xiaoyang Wang</strong>, <a href="https://cci.drexel.edu/faculty/cyang/">Christopher C. Yang</a>.'
   image: "images/fig1_illusion-1.webp"
@@ -86,9 +83,7 @@
   github_url: "https://github.com/wangxiaoyang0412/consistency-illusion"
   citations_key: "The Consistency Illusion: How Multi-Agent Debate Hides Reasoning Misalignment"
   highlight: true
-  summary:
-    - "This work introduces **CARA (Cross-Agent Reasoning Alignment)**, a family of metrics that tests whether multi-agent LLMs which agree on an answer also share compatible reasoning, revealing a **consistency illusion** in which debate suppresses agent contradictions while their reasoning chains grow less similar."
-    - "It proposes the **Grounded Debate Protocol (GDP)**, a lightweight prompt-level intervention that substantially improves cross-agent reasoning alignment across two medical QA benchmarks and two model backbones without adding any LLM calls."
+  tldr: "Debate makes agents agree while their reasoning drifts apart; CARA metrics expose it and a Grounded Debate Protocol fixes it without extra LLM calls."
   bibtex: |-
     @article{wang2026consistencyillusion,
       title   = {The Consistency Illusion: How Multi-Agent Debate Hides Reasoning Misalignment},
@@ -101,8 +96,8 @@
   title: "FakeBench: Probing Explainable Fake Image Detection via Large Multimodal Models"
   short_name: "FakeBench"
   venue: "IEEE TIFS"
-  badge: "IEEE TIFS"
   authors: 'Yixuan Li, Xuelin Liu, <strong>Xiaoyang Wang</strong>, Bu Sung Lee, Shiqi Wang, Anderson Rocha, and Weisi Lin.'
+  authors_short: '<a href="https://yixuanli423.github.io/">Yixuan Li</a>, <a href="https://lxlhxl123.github.io/LXL.github.io/">Xuelin Liu</a>, <strong>Xiaoyang Wang</strong>, et al.'
   authors_linked: '<a href="https://yixuanli423.github.io/">Yixuan Li</a>, <a href="https://lxlhxl123.github.io/LXL.github.io/">Xuelin Liu</a>, <strong>Xiaoyang Wang</strong>, Bu Sung Lee, <a href="https://www.cs.cityu.edu.hk/~shiqwang/">Shiqi Wang</a>, <a href="https://www.ic.unicamp.br/~rocha/">Anderson Rocha</a>, and <a href="https://personal.ntu.edu.sg/wslin/Home.html">Weisi Lin</a>.'
   image: "images/fakebench.webp"
   image_alt: "FakeBench benchmark overview for explainable fake image detection"
@@ -112,9 +107,7 @@
   github_url: "https://github.com/Yixuanli423/FakeBench"
   citations_key: "FakeBench: Probing Explainable Fake Image Detection via Large Multimodal Models||FakeBench: Uncover the Achilles' Heels of Fake Images with Large Multimodal Models"
   highlight: true
-  summary:
-    - "This work introduces **FakeBench**, a multimodal benchmark designed to evaluate large multimodal models (LMMs) on explainable fake image detection rather than simple binary classification."
-    - "The benchmark incorporates a **fine-grained taxonomy of generative visual forgeries** and human-in-the-loop textual descriptions to assess detection, reasoning, interpretation, and detailed forgery analysis."
+  tldr: "A benchmark that tests whether large multimodal models can detect fake images and explain why."
   bibtex: |-
     @article{li2025fakebench,
       title   = {FakeBench: Probing Explainable Fake Image Detection via Large Multimodal Models},
@@ -128,8 +121,8 @@
   title: "DeepSelective: Interpretable Prognosis Prediction via Feature Selection and Compression in EHR Data"
   short_name: "DeepSelective"
   venue: "Pattern Recognition"
-  badge: "Pattern Recognition"
   authors: 'Ruochi Zhang, Qian Yang, <strong>Xiaoyang Wang</strong>, Tian Wang, Qiong Zhou, Ziqi Deng, Kewei Li, Yueying Wang, Yusi Fan, Jiale Zhang, Lan Huang, Chang Liu, and Fengfeng Zhou.'
+  authors_short: '<a href="https://scholar.google.com/citations?user=T-s84IoAAAAJ&hl=en&oi=ao">Ruochi Zhang</a>, Qian Yang, <strong>Xiaoyang Wang</strong>, et al.'
   authors_linked: '<a href="https://scholar.google.com/citations?user=T-s84IoAAAAJ&hl=en&oi=ao">Ruochi Zhang</a>, Qian Yang, <strong>Xiaoyang Wang</strong>, Tian Wang, Qiong Zhou, Ziqi Deng, Kewei Li, Yueying Wang, Yusi Fan, Jiale Zhang, Lan Huang, Chang Liu, <a href="https://scholar.google.com/citations?user=FL2GqPcAAAAJ&hl=en">Fengfeng Zhou</a>.'
   image: "images/DeepSelective.webp"
   image_alt: "DeepSelective framework diagram for interpretable EHR prognosis prediction"
@@ -139,9 +132,7 @@
   code_url: "https://www.healthinformaticslab.org/supp/DeepSelective/DeepSelective-v2.zip"
   citations_key: "DeepSelective: Interpretable Prognosis Prediction via Feature Selection and Compression in EHR Data"
   highlight: true
-  summary:
-    - "This work proposes **DeepSelective**, a novel end to end deep learning framework for predicting patient prognosis using EHR data, with a strong emphasis on enhancing model interpretability."
-    - "DeepSelective combines **data compression** techniques with an innovative **feature selection** approach, integrating custom-designed modules that work together to improve both **accuracy and interpretability**."
+  tldr: "Interpretable EHR prognosis that couples feature selection with data compression."
   bibtex: |-
     @article{zhang2026deepselective,
       title   = {DeepSelective: Interpretable Prognosis Prediction via Feature Selection and Compression in EHR Data},
@@ -155,7 +146,6 @@
   title: "MediHive: A Decentralized Agent Collective for Medical Reasoning"
   short_name: "MediHive"
   venue: "J Healthc Inform Res"
-  badge: "Journal of Healthcare Informatics Research"
   authors: '<strong>Xiaoyang Wang</strong>, Christopher C. Yang.'
   authors_linked: '<strong>Xiaoyang Wang</strong>, <a href="https://cci.drexel.edu/faculty/cyang/">Christopher C. Yang</a>.'
   image: "images/MediHive.webp"
@@ -165,8 +155,7 @@
   paper_url: "https://link.springer.com/article/10.1007/s41666-026-00239-7"
   citations_key: "MediHive: A Decentralized Agent Collective for Medical Reasoning"
   highlight: true
-  summary:
-    - "**MediHive** is a **decentralized** multi-agent framework for medical question answering, in which LLM-based agents self-assign specialized roles, resolve disagreements through conditional evidence-based debate, and iteratively fuse peer insights via a shared memory pool to reach consensus **without** any central coordinator."
+  tldr: "LLM agents self-assign roles, debate on disagreement, and reach medical consensus without a central coordinator."
   bibtex: |-
     @article{wang2026medihive,
       title   = {MediHive: A Decentralized Agent Collective for Medical Reasoning},
@@ -194,16 +183,17 @@
 - id: fair-moe-health
   title: "FairMoE-Health: Fairness-Aware Mixture of Experts for Equitable Multimodal Clinical Prediction"
   short_name: "FairMoE-Health"
-  venue: "IEEE JBHI"
-  # badge: "IEEE Journal of Biomedical and Health Informatics"
+  venue: "IEEE J-BHI"
   authors: '<strong>Xiaoyang Wang</strong>, Christopher C. Yang.'
+  paper_url: "https://doi.org/10.1109/JBHI.2026.3733584"
   highlight: false
   bibtex: |-
     @article{wang2026fairmoehealth,
       title   = {FairMoE-Health: Fairness-Aware Mixture of Experts for Equitable Multimodal Clinical Prediction},
       author  = {Wang, Xiaoyang and Yang, Christopher C.},
       journal = {IEEE Journal of Biomedical and Health Informatics},
-      year    = {2026}
+      year    = {2026},
+      doi     = {10.1109/JBHI.2026.3733584}
     }
 
 - id: moe-health
