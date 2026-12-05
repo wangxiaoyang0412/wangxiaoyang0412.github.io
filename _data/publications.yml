@@ -7,7 +7,7 @@
 #   title          paper title (plain text)
 #   short_name     short name used in aria-labels
 #   venue          short venue label (Full list tag; Highlights venue column)
-#   venue_note     optional second line in the Highlights venue column (e.g., "Main")
+#   venue_note     optional second line in the Highlights venue column (e.g., "Main Conference")
 #   note           optional note shown in the Full list (e.g., "Top 6% Oral")
 #   authors        Full-list author line (HTML; <strong> your name)
 #   authors_linked author line with links (HTML; defaults to authors)
@@ -23,7 +23,7 @@
   title: "Disparity Laundering: Consensus Without Fairness in Clinical Multi-Agent Systems"
   short_name: "Disparity Laundering"
   venue: "EACL 2027"
-  venue_note: "Main"
+  venue_note: "Main Conference"
   authors: '<strong>Xiaoyang Wang</strong>, Tianrui Wang, Christopher C. Yang.'
   authors_linked: '<strong>Xiaoyang Wang</strong>, Tianrui Wang, <a href="https://cci.drexel.edu/faculty/cyang/">Christopher C. Yang</a>.'
   image: "images/disparity-laundering.webp"
@@ -72,24 +72,32 @@
   title: "The Consistency Illusion: How Multi-Agent Debate Hides Reasoning Misalignment"
   short_name: "Consistency Illusion"
   venue: "EMNLP 2026"
-  venue_note: "Main"
+  venue_note: "Main Conference"
   authors: '<strong>Xiaoyang Wang</strong>, Christopher C. Yang.'
   authors_linked: '<strong>Xiaoyang Wang</strong>, <a href="https://cci.drexel.edu/faculty/cyang/">Christopher C. Yang</a>.'
   image: "images/fig1_illusion-1.webp"
   image_alt: "Overview figure of the CARA cross-agent reasoning alignment framework"
   image_width: 800
   image_height: 671
-  paper_url: "https://arxiv.org/abs/2606.08457"
+  paper_url: "https://aclanthology.org/2026.emnlp-main.1780.pdf"
   github_url: "https://github.com/wangxiaoyang0412/consistency-illusion"
   citations_key: "The Consistency Illusion: How Multi-Agent Debate Hides Reasoning Misalignment"
   highlight: true
   tldr: "Debate makes agents agree while their reasoning drifts apart; CARA metrics expose it and a Grounded Debate Protocol fixes it without extra LLM calls."
   bibtex: |-
-    @article{wang2026consistencyillusion,
-      title   = {The Consistency Illusion: How Multi-Agent Debate Hides Reasoning Misalignment},
-      author  = {Wang, Xiaoyang and Yang, Christopher C.},
-      journal = {arXiv preprint arXiv:2606.08457},
-      year    = {2026}
+    @inproceedings{wang-yang-2026-consistency,
+      title     = {The Consistency Illusion: How Multi-Agent Debate Hides Reasoning Misalignment},
+      author    = {Wang, Xiaoyang and Yang, Christopher},
+      editor    = {Lee, Hung-Yi and Dev, Sunipa and Li, Junyi Jessy and Elliott, Desmond},
+      booktitle = {Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing},
+      month     = oct,
+      year      = {2026},
+      address   = {Budapest, Hungary},
+      publisher = {Association for Computational Linguistics},
+      url       = {https://aclanthology.org/2026.emnlp-main.1780/},
+      doi       = {10.18653/2026.emnlp-main.1780},
+      pages     = {40561--40581},
+      isbn      = {979-8-89176-459-0}
     }
 
 - id: fakebench

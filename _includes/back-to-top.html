@@ -1,0 +1,32 @@
+<button class="back-to-top" type="button" aria-label="Back to top">
+  <i class="fas fa-arrow-up" aria-hidden="true"></i>
+</button>
+
+<script>
+  // Back-to-top button: fades in after one screen of scrolling. The jump to the top
+  // follows html { scroll-behavior }, so it is instant under prefers-reduced-motion.
+  (function () {
+    var button = document.querySelector(".back-to-top");
+    if (!button) return;
+
+    var ticking = false;
+
+    var update = function () {
+      ticking = false;
+      button.classList.toggle("is-visible", window.scrollY > window.innerHeight);
+    };
+
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }, { passive: true });
+
+    button.addEventListener("click", function () {
+      window.scrollTo({ top: 0 });
+    });
+
+    update();
+  })();
+</script>

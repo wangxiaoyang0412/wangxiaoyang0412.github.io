@@ -29,7 +29,7 @@ redirect_from:
 
   <div class="research-direction">
     <h2>Medical Agents</h2>
-    <p>When a panel of LLM agents agrees on an answer, should we believe it? My work builds medical agent systems and probes exactly that question: <a href="https://link.springer.com/article/10.1007/s41666-026-00239-7">MediHive</a> <span class="research-venue">J Healthc Inform Res</span> coordinates specialized agents without a central controller, and a <a href="https://arxiv.org/abs/2508.21803">collaborative multi-agent architecture</a> <span class="research-venue">ACM BCB 2025</span> detects clinical problems from SOAP notes. Agreement alone can mislead: <a href="https://arxiv.org/abs/2606.08457">The Consistency Illusion</a> <span class="research-venue">EMNLP 2026</span> shows that debate can align answers while reasoning quietly drifts apart, <a href="https://arxiv.org/abs/2610.07570">Unanimously Wrong</a> <span class="research-venue">NeurIPS 2026 GenAI4Health</span> certifies when a unanimous panel should abstain rather than answer, and <a href="https://arxiv.org/abs/2610.38215">Disparity Laundering</a> <span class="research-venue">EACL 2027</span> shows that team consensus can commit demographic bias that accuracy, agreement, and the agents' own rationales all miss.</p>
+    <p>When a panel of LLM agents agrees on an answer, should we believe it? My work builds medical agent systems and probes exactly that question: <a href="https://link.springer.com/article/10.1007/s41666-026-00239-7">MediHive</a> <span class="research-venue">J Healthc Inform Res</span> coordinates specialized agents without a central controller, and a <a href="https://arxiv.org/abs/2508.21803">collaborative multi-agent architecture</a> <span class="research-venue">ACM BCB 2025</span> detects clinical problems from SOAP notes. Agreement alone can mislead: <a href="https://aclanthology.org/2026.emnlp-main.1780.pdf">The Consistency Illusion</a> <span class="research-venue">EMNLP 2026</span> shows that debate can align answers while reasoning quietly drifts apart, <a href="https://arxiv.org/abs/2610.07570">Unanimously Wrong</a> <span class="research-venue">NeurIPS 2026 GenAI4Health</span> certifies when a unanimous panel should abstain rather than answer, and <a href="https://arxiv.org/abs/2610.38215">Disparity Laundering</a> <span class="research-venue">EACL 2027</span> shows that team consensus can commit demographic bias that accuracy, agreement, and the agents' own rationales all miss.</p>
   </div>
 </div>
 
@@ -224,8 +224,74 @@ redirect_from:
 - *2021.03*, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet.  \| [\[video\]](https://github.com/) -->
 
 # Academic Service {#service}
-- **Journal Reviewer:** <abbr class="service-abbr" title="Journal of the American Medical Informatics Association">JAMIA</abbr>, <abbr class="service-abbr" title="Journal of Healthcare Informatics Research">J Healthc Inform Res</abbr>, <abbr class="service-abbr" title="IEEE Transactions on Information Forensics and Security">IEEE TIFS</abbr>, <abbr class="service-abbr" title="Information Processing &amp; Management">IP&amp;M</abbr>, <abbr class="service-abbr" title="ACM Transactions on Computing for Healthcare">ACM HEALTH</abbr>, <abbr class="service-abbr" title="Medical Image Analysis">MedIA</abbr>, and <abbr class="service-abbr" title="Computers &amp; Electrical Engineering">Comput Electr Eng</abbr>.
-- **Conference Reviewer:** NeurIPS 2024, AAAI 2025, ICLR 2025, ICWSM 2025, IEEE ICHI 2025 &amp; 2026, WWW 2026, IEEE ICME 2026, and Digital Twins for Health Society (DT4HS).
+
+<section class="service-module" aria-label="Academic service">
+  <div class="service-module__group">
+    <h2 class="service-module__role"><span class="service-module__icon" aria-hidden="true"><i class="fas fa-book-open"></i></span>Journal Reviewer</h2>
+    <ul class="service-journals">
+      <li><a href="https://academic.oup.com/jamia">Journal of the American Medical Informatics Association</a></li>
+      <li><a href="https://link.springer.com/journal/41666">Journal of Healthcare Informatics Research</a></li>
+      <li><a href="https://dl.acm.org/journal/health">ACM Transactions on Computing for Healthcare</a></li>
+      <li><a href="https://www.sciencedirect.com/journal/medical-image-analysis">Medical Image Analysis</a></li>
+      <li><a href="https://cis.ieee.org/publications/t-neural-networks-and-learning-systems">IEEE Transactions on Neural Networks and Learning Systems</a></li>
+      <li><a href="https://link.springer.com/journal/10994">Machine Learning</a></li>
+      <li><a href="https://link.springer.com/journal/40537">Journal of Big Data</a></li>
+      <li><a href="https://www.sciencedirect.com/journal/information-processing-and-management">Information Processing &amp; Management</a></li>
+      <li><a href="https://signalprocessingsociety.org/publications-resources/ieee-transactions-information-forensics-and-security">IEEE Transactions on Information Forensics and Security</a></li>
+      <li><a href="https://www.sciencedirect.com/journal/computers-and-electrical-engineering">Computers &amp; Electrical Engineering</a></li>
+    </ul>
+  </div>
+
+  <div class="service-module__group">
+    <h2 class="service-module__role"><span class="service-module__icon" aria-hidden="true"><i class="fas fa-users"></i></span>Conference Reviewer</h2>
+    <ul class="service-list">
+      <li>
+        <div class="service-item__main"><span class="service-item__code">FAccT</span><a href="https://facctconference.org/2027/">ACM Conference on Fairness, Accountability, and Transparency</a></div>
+        <span class="service-item__term">2027</span>
+      </li>
+      <li>
+        <div class="service-item__main"><span class="service-item__code">IEEE ICHI</span><a href="https://ichi2027.github.io/ICHI2027/">IEEE International Conference on Healthcare Informatics</a></div>
+        <span class="service-item__term">2025 &middot; 2026 &middot; 2027</span>
+      </li>
+      <li>
+        <div class="service-item__main"><span class="service-item__code">AMIA</span><a href="https://amia.org/education-events/amia-2026-annual-symposium">AMIA Annual Symposium</a></div>
+        <span class="service-item__term">2026</span>
+      </li>
+      <li>
+        <div class="service-item__main"><span class="service-item__code">DT4HS</span><a href="https://dt4hs.org/">Digital Twins for Health Society Annual Meeting</a></div>
+        <span class="service-item__term">2026</span>
+      </li>
+      <li>
+        <div class="service-item__main"><span class="service-item__code">IEEE BHI</span><a href="https://bhi.embs.org/2026/">IEEE-EMBS International Conference on Biomedical and Health Informatics</a></div>
+        <span class="service-item__term">2026</span>
+      </li>
+      <li>
+        <div class="service-item__main"><span class="service-item__code">IEEE ICME</span><a href="https://2026.ieeeicme.org/">IEEE International Conference on Multimedia and Expo</a></div>
+        <span class="service-item__term">2026</span>
+      </li>
+      <li>
+        <div class="service-item__main"><span class="service-item__code">WWW</span><a href="https://www2026.thewebconf.org/">The ACM Web Conference</a></div>
+        <span class="service-item__term">2026</span>
+      </li>
+      <li>
+        <div class="service-item__main"><span class="service-item__code">AAAI</span><a href="https://aaai.org/conference/aaai/aaai-25/">AAAI Conference on Artificial Intelligence</a></div>
+        <span class="service-item__term">2025</span>
+      </li>
+      <li>
+        <div class="service-item__main"><span class="service-item__code">ICLR</span><a href="https://iclr.cc/Conferences/2025">International Conference on Learning Representations</a></div>
+        <span class="service-item__term">2025</span>
+      </li>
+      <li>
+        <div class="service-item__main"><span class="service-item__code">ICWSM</span><a href="https://www.icwsm.org/2025/">International AAAI Conference on Web and Social Media</a></div>
+        <span class="service-item__term">2025</span>
+      </li>
+      <li>
+        <div class="service-item__main"><span class="service-item__code">NeurIPS</span><a href="https://neurips.cc/Conferences/2024">Conference on Neural Information Processing Systems</a></div>
+        <span class="service-item__term">2024</span>
+      </li>
+    </ul>
+  </div>
+</section>
 
 # Teaching Experience {#teaching}
 

@@ -725,16 +725,6 @@ h1:before, .anchor:before {
     }
 }
 
-.service-abbr {
-    color: #3f596e;
-    font-weight: 650;
-    text-decoration-line: underline;
-    text-decoration-style: dotted;
-    text-decoration-color: #9aabb8;
-    text-underline-offset: 0.16em;
-    cursor: help;
-}
-
 .publication-panel {
     &[hidden] {
         display: none !important;
@@ -927,7 +917,6 @@ h1:before, .anchor:before {
         color: #8b4d58;
         font-family: $serif;
         font-size: 0.94em;
-        white-space: nowrap;
 
         a {
             color: inherit;
@@ -1258,8 +1247,9 @@ html {
     }
 }
 
-/* ---- Teaching module (card style, mirrors background-module) ---- */
-.teaching-module {
+/* ---- Teaching & Service modules (card style, mirrors background-module) ---- */
+.teaching-module,
+.service-module {
     margin: 0.45rem 0 2.25rem;
     padding: 1.25rem 1.35rem;
     border: 1px solid rgba(73, 78, 82, 0.13);
@@ -1307,7 +1297,8 @@ html {
     }
 }
 
-.teaching-list {
+.teaching-list,
+.service-list {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -1322,7 +1313,8 @@ html {
     }
 }
 
-.teaching-item__main {
+.teaching-item__main,
+.service-item__main {
     display: flex;
     align-items: baseline;
     gap: 0.55rem;
@@ -1335,7 +1327,8 @@ html {
     }
 }
 
-.teaching-item__code {
+.teaching-item__code,
+.service-item__code {
     flex: 0 0 auto;
     padding: 0.1rem 0.4rem;
     border-radius: 999px;
@@ -1346,7 +1339,8 @@ html {
     letter-spacing: 0.02em;
 }
 
-.teaching-item__term {
+.teaching-item__term,
+.service-item__term {
     flex: 0 0 auto;
     color: #687680;
     font-family: $serif;
@@ -1356,11 +1350,117 @@ html {
 }
 
 @media (max-width: 560px) {
-    .teaching-list li {
+    .teaching-list li,
+    .service-list li {
         flex-direction: column;
         align-items: flex-start;
         gap: 0.12rem;
     }
+}
+
+/* Fixed-width acronym tags keep the conference names in one column. */
+.service-item__code {
+    min-width: 4.8rem;
+    text-align: center;
+}
+
+@media (max-width: 560px) {
+    .service-item__term {
+        padding-left: 5.35rem; /* tag width + gap, so the years sit under the names */
+    }
+}
+
+.service-journals {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        margin: 0;
+        padding: 0.3rem 0;
+        color: #3f474d;
+        font-size: 0.88rem;
+    }
+
+    @media (max-width: 680px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.service-journals a,
+.service-item__main a {
+    color: #3f474d;
+    font-weight: 600;
+    text-decoration-color: rgba(49, 91, 125, 0.3);
+    text-underline-offset: 0.15em;
+
+    &:hover {
+        color: #315b7d;
+        text-decoration-color: currentColor;
+    }
+}
+
+/* ---- Back-to-top button (_includes/back-to-top.html) ---- */
+.back-to-top {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 20;
+    display: inline-flex;
+    width: 2.6rem;
+    height: 2.6rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid rgba(49, 91, 125, 0.22);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(44, 62, 80, 0.12);
+    color: #315b7d;
+    font-size: 0.95rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0.5rem);
+    transition: opacity 180ms ease, transform 180ms ease, visibility 180ms, box-shadow 150ms ease;
+
+    &.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    &:hover {
+        box-shadow: 0 8px 22px rgba(44, 62, 80, 0.2);
+    }
+
+    &:focus-visible {
+        outline: 2px solid #315b7d;
+        outline-offset: 3px;
+    }
+
+    @media (max-width: 680px) {
+        right: 1rem;
+        bottom: 1rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+
+    @media print {
+        display: none;
+    }
+}
+
+html[data-theme="dark"] .back-to-top {
+    border-color: rgba(165, 198, 224, 0.3);
+    background: #1c2634;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    color: #a5c6e0;
 }
 
 /* ---- Nav current-section dot (scroll spy) ---- */
@@ -1729,21 +1829,24 @@ html[data-theme="dark"] {
         }
     }
 
-    /* --- Cards: Background & Teaching --- */
+    /* --- Cards: Background, Teaching & Service --- */
     .background-module,
-    .teaching-module {
+    .teaching-module,
+    .service-module {
         border-color: rgba(255, 255, 255, 0.09);
         background: #182130;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     .background-section h2,
-    .teaching-module__role {
+    .teaching-module__role,
+    .service-module__role {
         color: #b9c8d8;
     }
 
     .background-section__icon,
-    .teaching-module__icon {
+    .teaching-module__icon,
+    .service-module__icon {
         background: #223041;
         color: #9fb4c6;
     }
@@ -1765,7 +1868,8 @@ html[data-theme="dark"] {
         color: #8a97a5;
     }
 
-    .teaching-module__group + .teaching-module__group {
+    .teaching-module__group + .teaching-module__group,
+    .service-module__group + .service-module__group {
         border-top-color: rgba(255, 255, 255, 0.08);
     }
 
@@ -1777,7 +1881,8 @@ html[data-theme="dark"] {
         }
     }
 
-    .teaching-item__main {
+    .teaching-item__main,
+    .service-item__main {
         color: #c3ccd6;
 
         strong {
@@ -1785,19 +1890,30 @@ html[data-theme="dark"] {
         }
     }
 
-    .teaching-item__code {
+    .teaching-item__code,
+    .service-item__code {
         background: #223041;
         color: #9fb4c6;
     }
 
-    .teaching-item__term {
+    .teaching-item__term,
+    .service-item__term {
         color: #8a97a5;
     }
 
     /* --- Service --- */
-    .service-abbr {
-        color: #9fb4c6;
-        text-decoration-color: #5c6d7d;
+    .service-journals li {
+        color: #c3ccd6;
+    }
+
+    .service-journals a,
+    .service-item__main a {
+        color: #e2e9ef;
+        text-decoration-color: rgba(165, 198, 224, 0.35);
+
+        &:hover {
+            color: #a5c6e0;
+        }
     }
 
     /* --- Visitor map --- */

@@ -9,8 +9,10 @@
 #
 # Writing conventions:
 #   - Lead with the paper's short name, linked to the paper when a link exists.
-#   - Write the venue as *[Short name](official site)*; the italics render it
-#     as a venue tag. Use *Short name* when there is no link.
+#   - Write the venue as *[Name](official site)*; the italics render it as a
+#     venue tag. Conferences use their short name ("EMNLP 2026", "(Main
+#     Conference)" where it applies); journals use their full name.
+#     Use *Name* when there is no link.
 #   - End every conference acceptance with "See you in <place>!": "<City>, <ST> 🇺🇸"
 #     in the US, "<City> <flag>" elsewhere. Flags render on Windows through a
 #     font subset that _includes/head.html builds from this file.
@@ -18,25 +20,25 @@
 #   - Give milestones (defenses, exams, awards) their own line.
 
 - date: "Nov 2026"
-  text: '[Disparity Laundering](https://arxiv.org/abs/2610.38215) accepted to *[EACL 2027](https://2027.eacl.org/)* (Main). See you in Athens 🇬🇷!'
+  text: '[Disparity Laundering](https://arxiv.org/abs/2610.38215) accepted to *[EACL 2027](https://2027.eacl.org/)* (Main Conference). See you in Athens 🇬🇷!'
 
 - date: "Sep 2026"
   text: '[Unanimously Wrong](https://arxiv.org/abs/2610.07570) accepted to the *[NeurIPS 2026 GenAI4Health](https://genai4health.github.io/2026-NeurIPS/)* workshop. See you in Sydney 🇦🇺!'
 
 - date: "Sep 2026"
-  text: '[FairMoE-Health](https://doi.org/10.1109/JBHI.2026.3733584) accepted to *[IEEE J-BHI](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6221020)*.'
+  text: '[FairMoE-Health](https://doi.org/10.1109/JBHI.2026.3733584) accepted to *[IEEE Journal of Biomedical and Health Informatics](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6221020)*.'
 
 - date: "Aug 2026"
-  text: '[The Consistency Illusion](https://arxiv.org/abs/2606.08457) accepted to *[EMNLP 2026](https://2026.emnlp.org/)* (Main). See you in Budapest 🇭🇺!'
+  text: '[The Consistency Illusion](https://aclanthology.org/2026.emnlp-main.1780.pdf) accepted to *[EMNLP 2026](https://2026.emnlp.org/)* (Main Conference). See you in Budapest 🇭🇺!'
 
 - date: "Aug 2026"
-  text: 'Defended my Ph.D. dissertation proposal at Drexel University.'
+  text: 'Defended my Ph.D. dissertation proposal.'
 
 - date: "Jun 2026"
   text: 'Received the Institute for Healthcare Informatics (IHI) Student Award.'
 
 - date: "May 2026"
-  text: '[MediHive](https://link.springer.com/article/10.1007/s41666-026-00239-7) selected by the IEEE ICHI 2026 committee for publication in *[J Healthc Inform Res](https://link.springer.com/journal/41666)*.'
+  text: '[MediHive](https://link.springer.com/article/10.1007/s41666-026-00239-7) selected by the IEEE ICHI 2026 committee for publication in *[Journal of Healthcare Informatics Research](https://link.springer.com/journal/41666)*.'
 
 - date: "May 2026"
   text: 'Strategy-Guided Debate accepted to *[AMIA 2026](https://amia.org/education-events/amia-2026-annual-symposium)*. See you in Dallas, TX 🇺🇸!'
@@ -54,7 +56,7 @@
   text: 'Two papers accepted to *[ACM BCB 2025](https://acm-bcb.org/2025/index.php)*: [MoE-Health](https://arxiv.org/abs/2508.21793) and [SOAP-note problem detection](https://arxiv.org/abs/2508.21803). See you in Philadelphia, PA 🇺🇸!'
 
 - date: "Jul 2025"
-  text: '[FakeBench](https://doi.org/10.1109/TIFS.2025.3597211) accepted to *[IEEE TIFS](https://signalprocessingsociety.org/publications-resources/ieee-transactions-information-forensics-and-security)*.'
+  text: '[FakeBench](https://doi.org/10.1109/TIFS.2025.3597211) accepted to *[IEEE Transactions on Information Forensics and Security](https://signalprocessingsociety.org/publications-resources/ieee-transactions-information-forensics-and-security)*.'
 
 - date: "Jun 2025"
   text: 'Received Student Scholar Awards at *[IEEE ICHI 2025](https://events.dimes.unical.it/ichi2025/)* and *[AIME 2025](https://aime25.aimedicine.info/)*.'
@@ -66,7 +68,7 @@
   text: 'Two papers accepted to *[IEEE ICHI 2025](https://events.dimes.unical.it/ichi2025/)*. See you in Rende 🇮🇹!'
 
 - date: "Dec 2024"
-  text: 'Passed the Ph.D. candidacy examination at Drexel University.'
+  text: 'Passed the Ph.D. candidacy examination.'
 
 - date: "Apr 2024"
   text: '[Fair sepsis mortality prediction](https://arxiv.org/abs/2404.13139) accepted to *[AIME 2024](https://aime24.aimedicine.info/)*. See you in Salt Lake City, UT 🇺🇸!'
